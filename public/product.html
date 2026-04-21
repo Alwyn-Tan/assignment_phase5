@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peach Oolong Fruit Tea - IEMS Shop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="topbar">
+        <a class="brand" href="index.html">
+          <strong>Furture Drinks</strong>
+        </a>
+
+        <form class="search" action="#" role="search" autocomplete="off">
+          <input type="hidden" name="csrf_token" data-csrf-token-input>
+          <input
+            type="search"
+            placeholder="Search drinks..."
+            name="q"
+            maxlength="60"
+            pattern="[^<>]{0,60}"
+            title="Up to 60 characters. Angle brackets are not allowed."
+          >
+        </form>
+
+        <div class="cart">
+          <input id="cart-toggle" type="checkbox" aria-hidden="true" class="visually-hidden">
+          <label class="cart-btn" for="cart-toggle">
+            <span class="label-text">Cart</span>
+            <span id="cart-count" class="badge">0</span>
+          </label>
+
+          <aside class="cart-panel">
+            <h3>Your Cart</h3>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-summary">
+              <span>Total</span>
+              <strong id="cart-total">$0.00</strong>
+            </div>
+            <div class="cart-actions">
+              <button class="button" type="button">View All</button>
+              <button class="button primary" type="button">Checkout</button>
+            </div>
+          </aside>
+          <label class="cart-backdrop" for="cart-toggle" aria-hidden="true"></label>
+        </div>
+
+        <div class="user-nav">
+          <span class="user-pill">Hello, <strong data-auth-user>guest</strong></span>
+          <a class="button small" data-auth-guest-only href="/login">Login</a>
+          <a class="button small" data-auth-guest-only href="/register">Register</a>
+          <a class="button small" data-auth-user-only hidden href="/change-password">Password</a>
+          <a class="button small" data-auth-admin-only hidden href="/admin">Admin</a>
+          <button class="button small" type="button" data-auth-logout hidden>Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">All Drinks</a>
+        <span class="sep">/</span>
+        <a id="breadcrumb-category" href="#">Category</a>
+        <span class="sep">/</span>
+        <span id="breadcrumb-product" aria-current="page">Loading...</span>
+      </nav>
+
+      <section class="product-detail-layout">
+        <div class="product-visual">
+          <div class="product-gallery">
+            <div class="gallery-stage">
+              <figure class="gallery-slide gallery-slide-active">
+                <img id="product-main-image" src="" alt="Product image">
+              </figure>
+            </div>
+
+            <div class="gallery-thumbs">
+              <span class="thumb">
+                <img id="product-thumb-image" src="" alt="Product thumbnail">
+              </span>
+            </div>
+          </div>
+
+          <div class="product-long-desc">
+            <h2>About This Drink</h2>
+            <p id="product-description">Loading description...</p>
+            <ul class="feature-list">
+              <li>Freshly prepared with quality ingredients</li>
+              <li>Flavor and sweetness can be customized</li>
+              <li>Suitable for takeaway and dine-in</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="product-checkout-panel">
+          <div class="sticky-content">
+            <div class="product-header">
+              <span id="product-category" class="category-tag">Loading...</span>
+              <h1 id="product-name">Loading...</h1>
+              <div class="sku-info"><span id="product-sku">PID: -</span> <span class="status-stock"></span></div>
+            </div>
+
+            <div class="price-block">
+              <span class="currency">$</span>
+              <span id="product-price" class="amount">0.00</span>
+            </div>
+
+            <div class="purchase-box">
+              <div class="field-group">
+                <label for="qty">Quantity</label>
+                <div class="qty-input-wrapper">
+                  <input type="number" id="qty" value="1" min="1" max="999" step="1" required inputmode="numeric">
+                </div>
+              </div>
+
+              <div class="purchase-actions">
+                <button id="product-add-to-cart" class="button primary x-large" type="button">Add to Cart</button>
+                <button id="product-buy-now" class="button x-large" type="button">Buy Now</button>
+              </div>
+            </div>
+
+            <div class="trust-signals">
+              <div class="signal-item">
+                <span class="icon">🚚</span>
+                <div>
+                  <strong>Free Shipping</strong>
+                  <p>Free standard shipping on orders over $50.</p>
+                </div>
+              </div>
+              <div class="signal-item">
+                <span class="icon">🛡️</span>
+                <div>
+                  <strong>Secure Service</strong>
+                  <p>14-day hassle-free returns.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/common/client-utils.js" defer></script>
+  <script src="js/common/auth-ui.js" defer></script>
+  <script src="js/cart/cart-storage.js" defer></script>
+  <script src="js/cart/cart-view.js" defer></script>
+  <script src="js/cart/cart.js" defer></script>
+  <script src="js/pages/product.js" defer></script>
+</body>
+
+</html>
