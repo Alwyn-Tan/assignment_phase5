@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Admin Panel - Future Drinks</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 
 <body>
@@ -18,7 +18,7 @@
         <div class="user-nav">
           <span class="user-pill">Signed in as <strong data-auth-user>guest</strong></span>
           <a class="button small" href="/">Shop</a>
-          <a class="button small" href="/change-password">Password</a>
+          <a class="button small" href="/change-password">Account</a>
           <button class="button small" type="button" data-auth-logout>Logout</button>
         </div>
       </div>
@@ -165,13 +165,37 @@
           </table>
         </div>
       </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <h2>Order Management</h2>
+          <p>Latest secure checkout records, payment status, and purchased product snapshots.</p>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Member</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Stripe</th>
+                <th>Created</th>
+                <th>Paid</th>
+              </tr>
+            </thead>
+            <tbody id="order-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
   </main>
 
-  <script src="js/common/client-utils.js" defer></script>
-  <script src="js/common/auth-ui.js" defer></script>
-  <script src="js/admin/admin-common.js" defer></script>
-  <script src="js/admin/admin.js" defer></script>
+  <script src="/js/common/client-utils.js" defer></script>
+  <script src="/js/common/auth-ui.js" defer></script>
+  <script src="/js/admin/admin-common.js" defer></script>
+  <script src="/js/admin/admin.js" defer></script>
 </body>
 
 </html>

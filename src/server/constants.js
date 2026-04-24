@@ -1,7 +1,7 @@
 const path = require("path");
 
-const PORT = Number(process.env.PORT) || 3001;
-const projectRoot = process.cwd();
+const PORT = Number(process.env.PORT) || 3000;
+const projectRoot = path.resolve(__dirname, "../..");
 const publicDir = path.join(projectRoot, "public");
 const originalDir = path.join(projectRoot, "uploads", "original");
 const thumbDir = path.join(projectRoot, "uploads", "thumb");

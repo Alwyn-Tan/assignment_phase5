@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Future Drinks</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 
 <body>
@@ -13,7 +13,7 @@
   <header class="header">
     <div class="container">
       <div class="topbar">
-        <a class="brand" href="index.html">
+        <a class="brand" href="/">
           <strong>Furture Drinks</strong>
         </a>
 
@@ -46,8 +46,9 @@
             </div>
             <div class="cart-actions">
               <button class="button" type="button">View All</button>
-              <button class="button primary" type="button">Checkout</button>
+              <button class="button primary" type="button" data-cart-checkout>Checkout</button>
             </div>
+            <div class="cart-status" data-cart-status role="status" aria-live="polite"></div>
           </aside>
           <label class="cart-backdrop" for="cart-toggle" aria-hidden="true"></label>
         </div>
@@ -56,7 +57,7 @@
           <span class="user-pill">Hello, <strong data-auth-user>guest</strong></span>
           <a class="button small" data-auth-guest-only href="/login">Login</a>
           <a class="button small" data-auth-guest-only href="/register">Register</a>
-          <a class="button small" data-auth-user-only hidden href="/change-password">Password</a>
+          <a class="button small" data-auth-user-only hidden href="/change-password">Account</a>
           <a class="button small" data-auth-admin-only hidden href="/admin">Admin</a>
           <button class="button small" type="button" data-auth-logout hidden>Logout</button>
         </div>
@@ -88,7 +89,7 @@
           <section class="hero">
             <div class="hero-content">
               <nav class="breadcrumb">
-                <a href="index.html">Home</a>
+                <a href="/">Home</a>
                 <span class="sep">/</span>
                 <span id="catalog-current" aria-current="page">Popular Picks</span>
               </nav>
@@ -114,12 +115,12 @@
       </div>
     </div>
   </footer>
-  <script src="js/common/client-utils.js" defer></script>
-  <script src="js/common/auth-ui.js" defer></script>
-  <script src="js/cart/cart-storage.js" defer></script>
-  <script src="js/cart/cart-view.js" defer></script>
-  <script src="js/cart/cart.js" defer></script>
-  <script src="js/pages/index.js" defer></script>
+  <script src="/js/common/client-utils.js" defer></script>
+  <script src="/js/common/auth-ui.js" defer></script>
+  <script src="/js/cart/cart-storage.js" defer></script>
+  <script src="/js/cart/cart-view.js" defer></script>
+  <script src="/js/cart/cart.js" defer></script>
+  <script src="/js/pages/index.js" defer></script>
 </body>
 
 </html>

@@ -154,11 +154,8 @@ if (buyNowBtn) {
       return;
     }
     const qty = getDesiredQuantity();
-    if (window.shopCart && typeof window.shopCart.add === "function") {
-      window.shopCart.add(pid, qty);
-      if (typeof window.shopCart.openPanel === "function") {
-        window.shopCart.openPanel();
-      }
+    if (window.shopCart && typeof window.shopCart.checkout === "function") {
+      window.shopCart.checkout([{ pid, quantity: qty }]);
     }
   });
 }

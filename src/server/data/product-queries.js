@@ -23,6 +23,18 @@ async function findProductById(pid) {
   return get(`${selectProductColumns} WHERE p.pid = ?`, [pid]);
 }
 
+async function findProductsByIds(pids) {
+  if (!Array.isArray(pids) || !pids.length) {
+    return [];
+  }
+
+  const placeholders = pids.map(() => "?").join(", ");
+  return all(
+    `${selectProductColumns} WHERE p.pid IN (${placeholders}) ORDER BY p.pid ASC`,
+    pids
+  );
+}
+
 async function insertProduct({ catid, name, price, description }) {
   return run(
     `
@@ -58,6 +70,7 @@ async function deleteProductById(pid) {
 module.exports = {
   findAllProducts,
   findProductById,
+  findProductsByIds,
   insertProduct,
   updateProductFields,
   updateProductImagePaths,

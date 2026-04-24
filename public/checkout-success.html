@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout Success - Future Drinks</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <strong>Future Drinks</strong>
+        </a>
+        <div class="user-nav">
+          <span class="user-pill">Hello, <strong data-auth-user>guest</strong></span>
+          <a class="button small" href="/">Shop</a>
+          <a class="button small" href="/change-password">Account</a>
+          <button class="button small" type="button" data-auth-logout hidden>Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main auth-main">
+    <div class="container auth-shell account-shell">
+      <section class="auth-card account-orders-card">
+        <div class="account-card-head">
+          <h1>Payment Submitted</h1>
+          <p>Stripe redirected you back successfully. Final confirmation is completed by the secure webhook.</p>
+        </div>
+        <div id="checkout-success-status" class="auth-status" role="status" aria-live="polite"></div>
+        <div id="checkout-success-summary" class="orders-list"></div>
+        <div class="auth-actions">
+          <a class="button primary" href="/change-password">View Account Orders</a>
+          <a class="button" href="/">Continue Shopping</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/common/client-utils.js" defer></script>
+  <script src="/js/common/auth-ui.js" defer></script>
+  <script src="/js/pages/checkout-success.js" defer></script>
+</body>
+
+</html>

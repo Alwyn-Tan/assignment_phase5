@@ -38,11 +38,13 @@
     productCancelBtn: document.getElementById("product-cancel"),
     productFilterCatid: document.getElementById("product-filter-catid"),
     productTbody: document.getElementById("product-tbody"),
+    orderTbody: document.getElementById("order-tbody"),
   };
 
   const state = {
     categories: [],
     products: [],
+    orders: [],
   };
 
   const config = {
@@ -53,6 +55,14 @@
   function setStatus(message, type = "info") {
     dom.statusEl.textContent = message;
     dom.statusEl.className = `admin-status ${type}`;
+  }
+
+  function formatMoney(value) {
+    const amount = Number(value);
+    if (!Number.isFinite(amount) || amount < 0) {
+      return "$0.00";
+    }
+    return `$${amount.toFixed(2)}`;
   }
 
   async function apiFetch(url, options = {}) {
@@ -254,6 +264,82 @@
     }
   }
 
+  function renderOrderItems(items) {
+    if (!Array.isArray(items) || !items.length) {
+      return "-";
+    }
+
+    return items
+      .map((item) => {
+        const pid = toStrictPositiveInt(item.pid) || 0;
+        const qty = toStrictPositiveInt(item.quantity) || 0;
+        const name = sanitizeDisplayText(item.product_name, 120) || `Product #${pid}`;
+        return `${name} (#${pid}) x ${qty} @ ${formatMoney(item.unit_price)}`;
+      })
+      .join("\n");
+  }
+
+  function renderOrderTable() {
+    if (!dom.orderTbody) {
+      return;
+    }
+
+    dom.orderTbody.innerHTML = "";
+
+    for (const order of state.orders) {
+      const safeOrderId = toStrictPositiveInt(order.order_id);
+      const safeUserId = toStrictPositiveInt(order.userid);
+      if (!safeOrderId || !safeUserId) {
+        continue;
+      }
+
+      const tr = document.createElement("tr");
+
+      const orderTd = document.createElement("td");
+      orderTd.textContent = `#${safeOrderId}`;
+
+      const memberTd = document.createElement("td");
+      memberTd.textContent = `${sanitizeDisplayText(order.user_display_name, 80)} (${sanitizeDisplayText(order.user_email, 254)})`;
+
+      const itemsTd = document.createElement("td");
+      itemsTd.className = "order-lines-cell";
+      itemsTd.textContent = renderOrderItems(order.items);
+
+      const totalTd = document.createElement("td");
+      totalTd.textContent = formatMoney(order.total_amount);
+
+      const statusTd = document.createElement("td");
+      const statusPill = document.createElement("span");
+      const statusName = sanitizeDisplayText(order.status, 40).toLowerCase();
+      statusPill.className = `status-pill ${statusName}`;
+      statusPill.textContent = statusName || "unknown";
+      statusTd.appendChild(statusPill);
+
+      const stripeTd = document.createElement("td");
+      stripeTd.className = "order-lines-cell";
+      const stripeBits = [];
+      if (order.payment_status) {
+        stripeBits.push(`payment_status: ${sanitizeDisplayText(order.payment_status, 60)}`);
+      }
+      if (order.stripe_checkout_session_id) {
+        stripeBits.push(`session: ${sanitizeDisplayText(order.stripe_checkout_session_id, 255)}`);
+      }
+      if (order.stripe_payment_intent_id) {
+        stripeBits.push(`intent: ${sanitizeDisplayText(order.stripe_payment_intent_id, 255)}`);
+      }
+      stripeTd.textContent = stripeBits.join("\n") || "-";
+
+      const createdTd = document.createElement("td");
+      createdTd.textContent = sanitizeDisplayText(order.created_at, 40) || "-";
+
+      const paidTd = document.createElement("td");
+      paidTd.textContent = sanitizeDisplayText(order.paid_at, 40) || "-";
+
+      tr.append(orderTd, memberTd, itemsTd, totalTd, statusTd, stripeTd, createdTd, paidTd);
+      dom.orderTbody.appendChild(tr);
+    }
+  }
+
   async function loadCategories() {
     state.categories = await apiFetch("/api/categories");
     buildCategoryOptions();
@@ -263,6 +349,11 @@
   async function loadProducts() {
     state.products = await apiFetch("/api/products");
     renderProductTable();
+  }
+
+  async function loadOrders() {
+    state.orders = await apiFetch("/api/admin/orders");
+    renderOrderTable();
   }
 
   function startCategoryEdit(catid) {
@@ -316,8 +407,10 @@
     clearCategoryForm,
     clearProductForm,
     renderProductTable,
+    renderOrderTable,
     loadCategories,
     loadProducts,
+    loadOrders,
     startCategoryEdit,
     startProductEdit,
   });

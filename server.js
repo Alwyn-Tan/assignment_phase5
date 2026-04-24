@@ -1,3 +1,5 @@
+require("dotenv").config({ quiet: true });
+
 const { PORT } = require("./src/server/constants");
 const { ensureAuthTablesAndSeedUsers } = require("./src/server/bootstrap");
 const { createApp } = require("./src/server/app");

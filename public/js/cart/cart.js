@@ -39,6 +39,8 @@
   const countEl = cartWrap.querySelector("#cart-count");
   const itemsEl = cartWrap.querySelector("#cart-items");
   const totalEl = cartWrap.querySelector("#cart-total");
+  const checkoutBtn = cartWrap.querySelector("[data-cart-checkout]");
+  const checkoutStatusEl = cartWrap.querySelector("[data-cart-status]");
   const productCache = new Map();
 
   let cartMap = loadCartMap();
@@ -72,6 +74,14 @@
   function persist() {
     saveCartMap(cartMap);
     setCountBadge();
+  }
+
+  function setCheckoutStatus(message, type = "info") {
+    if (!checkoutStatusEl) {
+      return;
+    }
+    checkoutStatusEl.textContent = message;
+    checkoutStatusEl.className = `cart-status ${type}`;
   }
 
   function setQuantity(pid, qty) {
@@ -117,6 +127,20 @@
     cartMap = {};
     persist();
     queueRender();
+  }
+
+  function normalizeCheckoutItems(items) {
+    if (!Array.isArray(items)) {
+      return [];
+    }
+
+    return items
+      .map((item) => ({
+        pid: toPositiveInt(item && item.pid),
+        quantity: toQuantity(item && item.quantity),
+      }))
+      .filter((item) => item.pid && item.quantity > 0)
+      .sort((a, b) => a.pid - b.pid);
   }
 
   async function fetchProduct(pid) {
@@ -189,6 +213,9 @@
       itemsEl.innerHTML = "";
       itemsEl.appendChild(buildEmptyCartState());
       totalEl.textContent = "$0.00";
+      if (checkoutBtn) {
+        checkoutBtn.disabled = true;
+      }
       notifyCartUpdate();
       return;
     }
@@ -202,6 +229,9 @@
       itemsEl.innerHTML = "";
       itemsEl.appendChild(buildEmptyCartState());
       totalEl.textContent = "$0.00";
+      if (checkoutBtn) {
+        checkoutBtn.disabled = true;
+      }
       notifyCartUpdate();
       return;
     }
@@ -221,6 +251,9 @@
     }
 
     totalEl.textContent = formatMoney(total);
+    if (checkoutBtn) {
+      checkoutBtn.disabled = false;
+    }
     notifyCartUpdate();
   }
 
@@ -268,6 +301,64 @@
     });
   }
 
+  async function checkout(itemsOverride = null) {
+    const authUi = global.authUi;
+    if (!authUi || typeof authUi.requestJson !== "function") {
+      setCheckoutStatus("Checkout is unavailable on this page.", "error");
+      return;
+    }
+
+    const items = itemsOverride ? normalizeCheckoutItems(itemsOverride) : getEntries();
+    if (!items.length) {
+      setCheckoutStatus("Your cart is empty.", "error");
+      return;
+    }
+
+    if (checkoutBtn) {
+      checkoutBtn.disabled = true;
+    }
+    setCheckoutStatus("Creating secure checkout session...", "info");
+
+    try {
+      const payload = await authUi.requestJson("/api/checkout/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items }),
+      });
+
+      if (!payload || typeof payload.checkoutUrl !== "string" || !payload.checkoutUrl) {
+        throw new Error("Stripe checkout URL is missing.");
+      }
+
+      if (!itemsOverride) {
+        clearCart();
+      }
+      if (cartToggle) {
+        cartToggle.checked = false;
+      }
+      setCheckoutStatus("Redirecting to Stripe...", "success");
+
+      window.location.href = payload.checkoutUrl;
+    } catch (err) {
+      if (String(err.message || "").toLowerCase().includes("log in")) {
+        window.location.href = "/login";
+        return;
+      }
+      setCheckoutStatus(err.message || "Failed to start checkout.", "error");
+      if (checkoutBtn) {
+        checkoutBtn.disabled = false;
+      }
+    }
+  }
+
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", () => {
+      checkout().catch((err) => {
+        setCheckoutStatus(err.message || "Failed to start checkout.", "error");
+      });
+    });
+  }
+
   document.addEventListener("click", (event) => {
     const addBtn = event.target.closest("[data-cart-add]");
     if (!addBtn) {
@@ -296,6 +387,9 @@
     },
     clear() {
       clearCart();
+    },
+    checkout(items = null) {
+      return checkout(items);
     },
     getItems() {
       return getEntries();

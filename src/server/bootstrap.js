@@ -1,5 +1,10 @@
+const fs = require("fs/promises");
+const path = require("path");
+
 const { exec, get, run } = require("../db/database");
 const { hashPassword } = require("./auth-crypto");
+
+const schemaFilePath = path.resolve(__dirname, "../../db/schema.sql");
 
 const defaultUsers = [
   {
@@ -17,31 +22,8 @@ const defaultUsers = [
 ];
 
 async function ensureAuthTablesAndSeedUsers() {
-  await exec(`
-    CREATE TABLE IF NOT EXISTS users (
-      userid INTEGER PRIMARY KEY AUTOINCREMENT,
-      email TEXT NOT NULL UNIQUE COLLATE NOCASE,
-      password TEXT NOT NULL,
-      display_name TEXT NOT NULL,
-      is_admin INTEGER NOT NULL DEFAULT 0 CHECK (is_admin IN (0, 1)),
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    );
-
-    CREATE TABLE IF NOT EXISTS sessions (
-      sid TEXT PRIMARY KEY,
-      userid INTEGER NOT NULL,
-      csrf_token TEXT NOT NULL,
-      expires_at INTEGER NOT NULL,
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      FOREIGN KEY (userid) REFERENCES users(userid)
-        ON UPDATE CASCADE
-        ON DELETE CASCADE
-    );
-
-    CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
-    CREATE INDEX IF NOT EXISTS idx_sessions_userid ON sessions(userid);
-    CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions(expires_at);
-  `);
+  const schemaSql = await fs.readFile(schemaFilePath, "utf8");
+  await exec(schemaSql);
 
   const row = await get("SELECT COUNT(*) AS count FROM users", []);
   const count = Number(row?.count) || 0;

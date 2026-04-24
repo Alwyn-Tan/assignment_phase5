@@ -20,6 +20,7 @@
     renderProductTable,
     loadCategories,
     loadProducts,
+    loadOrders,
     startCategoryEdit,
     startProductEdit,
   } = admin;
@@ -294,6 +295,7 @@
       setStatus("Loading admin data...", "info");
       await loadCategories();
       await loadProducts();
+      await loadOrders();
       clearCategoryForm();
       clearProductForm();
       setStatus("Admin panel ready.", "success");

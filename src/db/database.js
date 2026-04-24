@@ -1,7 +1,7 @@
 const path = require("path");
 const sqlite3 = require("sqlite3").verbose();
 
-const dbPath = path.join(process.cwd(), "db", "shop.db");
+const dbPath = path.resolve(__dirname, "../../db/shop.db");
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
@@ -60,10 +60,27 @@ function exec(sql) {
   });
 }
 
+async function withTransaction(work) {
+  await exec("BEGIN IMMEDIATE TRANSACTION");
+  try {
+    const result = await work();
+    await exec("COMMIT");
+    return result;
+  } catch (err) {
+    try {
+      await exec("ROLLBACK");
+    } catch (rollbackErr) {
+      // Preserve the original failure while still attempting cleanup.
+    }
+    throw err;
+  }
+}
+
 module.exports = {
   db,
   run,
   get,
   all,
   exec,
+  withTransaction,
 };

@@ -11,6 +11,7 @@ const {
 } = require("../middleware/auth");
 const { createAuthRouter } = require("./auth-routes");
 const { createCatalogRouter } = require("./catalog-routes");
+const { createCheckoutRouter } = require("./checkout-routes");
 
 function createAppRouter() {
   const router = express.Router();
@@ -59,8 +60,17 @@ function createAppRouter() {
     res.redirect(302, "/admin");
   });
 
+  router.get("/checkout/success", requireAuthPage, (req, res) => {
+    res.sendFile(path.join(publicDir, "checkout-success.html"));
+  });
+
+  router.get("/checkout/cancel", requireAuthPage, (req, res) => {
+    res.sendFile(path.join(publicDir, "checkout-cancel.html"));
+  });
+
   router.use("/api/auth", createAuthRouter());
   router.use("/api", createCatalogRouter());
+  router.use("/api", createCheckoutRouter());
 
   return router;
 }

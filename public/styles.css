@@ -107,6 +107,10 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
 }
 .cart-actions { display: flex; justify-content: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--border); margin-top: 12px; }
+.cart-status { min-height: 22px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.cart-status.info { color: #0a5fd6; }
+.cart-status.success { color: #117a1f; }
+.cart-status.error { color: #c62828; }
 
 .catalog { display: grid; grid-template-columns: 280px 1fr; gap: 48px; padding: 40px 0; }
 .sidebar { position: sticky; top: 100px; height: fit-content; }
@@ -212,6 +216,7 @@ img { max-width: 100%; display: block; }
 .admin-main { padding: 36px 0 72px; }
 .auth-main { padding: 56px 0 88px; }
 .auth-shell { display: flex; justify-content: center; }
+.account-shell { flex-direction: column; gap: 20px; max-width: 960px; }
 .auth-card {
   width: min(100%, 520px);
   background: #fff;
@@ -228,6 +233,57 @@ img { max-width: 100%; display: block; }
 .auth-status.info { color: #0a5fd6; }
 .auth-status.success { color: #117a1f; }
 .auth-status.error { color: #c62828; }
+.account-orders-card { width: 100%; }
+.account-card-head { margin-bottom: 14px; }
+.account-card-head h2 { margin: 0 0 6px; color: var(--text-dark); font-size: 24px; }
+.account-card-head p { margin: 0; }
+.orders-list { display: grid; gap: 14px; }
+.orders-empty {
+  padding: 18px;
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.order-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fafbfc;
+  padding: 18px;
+}
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.order-card-head h3 { margin: 0; color: var(--text-dark); font-size: 18px; }
+.order-meta { margin: 0 0 12px; font-size: 14px; }
+.order-items-list { display: grid; gap: 8px; }
+.order-item-line {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.status-pill.pending_payment { color: #8a5200; background: #fff4d6; }
+.status-pill.checkout_failed,
+.status-pill.payment_failed { color: #8f1717; background: #ffe1e1; }
+.status-pill.payment_expired,
+.status-pill.cancelled { color: #6b5a00; background: #f6f0c5; }
+.status-pill.paid { color: #117a1f; background: #dcf6df; }
 .admin-status-wrap { margin-bottom: 28px; }
 .admin-status-wrap h1 { margin: 0 0 8px; color: var(--text-dark); font-size: 30px; }
 .admin-status-wrap p { margin: 0 0 16px; }
@@ -285,6 +341,7 @@ img { max-width: 100%; display: block; }
 .admin-table th { color: var(--text-dark); background: #f8fafc; }
 .admin-table tr:last-child td { border-bottom: none; }
 .action-cell { white-space: nowrap; display: flex; gap: 8px; }
+.order-lines-cell { white-space: pre-line; min-width: 220px; }
 
 .button.small { padding: 6px 12px; font-size: 13px; }
 .button.danger {
@@ -337,6 +394,8 @@ img { max-width: 100%; display: block; }
   .topbar { gap: 12px; }
   .search { order: 3; max-width: none; width: 100%; }
   .user-nav { justify-content: flex-start; }
+  .account-shell { max-width: none; }
+  .order-card-head { align-items: flex-start; flex-direction: column; }
   .admin-grid.two,
   .admin-grid.three {
     grid-template-columns: 1fr;
@@ -351,4 +410,5 @@ img { max-width: 100%; display: block; }
     width: auto;
     padding: 18px;
   }
+  .cart-actions { flex-direction: column; }
 }

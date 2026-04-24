@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout Cancelled - Future Drinks</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <strong>Future Drinks</strong>
+        </a>
+        <div class="user-nav">
+          <span class="user-pill">Hello, <strong data-auth-user>guest</strong></span>
+          <a class="button small" href="/">Shop</a>
+          <a class="button small" href="/change-password">Account</a>
+          <button class="button small" type="button" data-auth-logout hidden>Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main auth-main">
+    <div class="container auth-shell account-shell">
+      <section class="auth-card account-orders-card">
+        <div class="account-card-head">
+          <h1>Checkout Cancelled</h1>
+          <p>Your payment was not completed. The pending order remains in the system for audit, but it will not be marked as paid.</p>
+        </div>
+        <div class="auth-actions">
+          <a class="button primary" href="/">Return to Shop</a>
+          <a class="button" href="/change-password">Open Account</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/common/client-utils.js" defer></script>
+  <script src="/js/common/auth-ui.js" defer></script>
+</body>
+
+</html>
